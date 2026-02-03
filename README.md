@@ -23,11 +23,19 @@ This repository contains 5 battle-tested, production-ready skills for Claude Cod
 
 ## Quick Start
 
-### Installation (Windows PowerShell)
+### One-Line Installation (Recommended)
+
+```bash
+npx claude-production-skills
+```
+
+That's it! All 5 skills will be installed to your `~/.claude/skills/` directory.
+
+### Alternative: PowerShell Installation
 
 ```powershell
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/claude-production-skills.git
+git clone https://github.com/NatiLevyy/claude-production-skills.git
 
 # Run the installer
 cd claude-production-skills

@@ -1,0 +1,29 @@
+{
+  "name": "claude-production-skills",
+  "version": "1.0.0",
+  "description": "A curated collection of 5 production-ready skills for Claude Code CLI",
+  "author": "NatiLevyy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NatiLevyy/claude-production-skills.git"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "skills",
+    "ai",
+    "prompt-engineering",
+    "machine-learning"
+  ],
+  "bin": {
+    "claude-production-skills": "./bin/install.js"
+  },
+  "files": [
+    "bin/",
+    "skills/"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
