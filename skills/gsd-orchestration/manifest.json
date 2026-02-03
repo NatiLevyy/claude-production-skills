@@ -1,0 +1,126 @@
+{
+  "name": "gsd-orchestration",
+  "version": "2.0.0",
+  "description": "Spec-driven development orchestration with context engineering. Prevents context rot through fresh subagent contexts and atomic task execution.",
+  "author": "Tash",
+  "tags": [
+    "development",
+    "orchestration",
+    "planning",
+    "workflow",
+    "context-engineering",
+    "spec-driven",
+    "productivity",
+    "solo-developer"
+  ],
+  "triggers": [
+    "/gsd",
+    "gsd init",
+    "gsd plan",
+    "gsd execute",
+    "gsd status",
+    "gsd verify",
+    "new project",
+    "plan project",
+    "execute phase"
+  ],
+  "commands": [
+    {
+      "name": "gsd",
+      "description": "GSD orchestration system",
+      "subcommands": [
+        {
+          "name": "init",
+          "description": "Initialize new GSD project with interactive setup"
+        },
+        {
+          "name": "status",
+          "description": "Show current project state and next actions"
+        },
+        {
+          "name": "discuss",
+          "description": "Clarify phase requirements (NO CODE)",
+          "args": "[phase-number]"
+        },
+        {
+          "name": "plan",
+          "description": "Create detailed atomic task plans",
+          "args": "[phase-number] [--skip-research]"
+        },
+        {
+          "name": "execute",
+          "description": "Execute tasks with fresh context per task",
+          "args": "[phase-number] [--skip-verify] [--parallel]"
+        },
+        {
+          "name": "verify",
+          "description": "Run verification checklist",
+          "args": "[phase-number]"
+        },
+        {
+          "name": "complete",
+          "description": "Mark phase as done and archive",
+          "args": "[phase-number]"
+        },
+        {
+          "name": "add-phase",
+          "description": "Add new phase to roadmap interactively"
+        },
+        {
+          "name": "pause",
+          "description": "Save state for later resumption"
+        },
+        {
+          "name": "resume",
+          "description": "Resume from paused state"
+        },
+        {
+          "name": "quick",
+          "description": "Execute ad-hoc task without full planning",
+          "args": "[description]"
+        }
+      ]
+    }
+  ],
+  "configuration": {
+    "project_types": "mixed",
+    "verification": "both",
+    "planning_depth": "adaptive",
+    "git_workflow": "atomic"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "references/WORKFLOW.md",
+    "references/CONTEXT-ENGINEERING.md",
+    "references/XML-TEMPLATES.md",
+    "references/COMMANDS-REFERENCE.md",
+    "references/ARCHITECT-INTEGRATION.md",
+    "scripts/validate_plan.py",
+    "scripts/check_state.py"
+  ],
+  "requirements": {
+    "python": ">=3.8"
+  },
+  "features": [
+    "Context engineering - fresh context per task",
+    "agent-architect integration for professional architecture design",
+    "XML-based task templates",
+    "Atomic task execution (2-3 per phase)",
+    "Automated + manual verification",
+    "Git commit conventions",
+    "Subagent architecture",
+    "Plan validation scripts",
+    "State consistency checks",
+    "Adaptive planning depth",
+    "Session pause/resume"
+  ],
+  "use_cases": [
+    "Projects taking > 2 hours",
+    "Multiple interconnected features",
+    "Production code development",
+    "Systematic verification needs",
+    "Long development sessions",
+    "Context preservation across sessions"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "ml-dl-skills",
+  "version": "1.0.0",
+  "description": "Expert ML/DL teaching assistant for Hebrew University AI Engineering course. 17 specialized sub-skills covering neural networks, PyTorch, transformers, RAG, fine-tuning, generative AI, reinforcement learning, MLOps, and more.",
+  "author": "Tash",
+  "tags": [
+    "machine-learning",
+    "deep-learning",
+    "pytorch",
+    "transformers",
+    "rag",
+    "nlp",
+    "computer-vision",
+    "mlops",
+    "teaching",
+    "hebrew"
+  ],
+  "triggers": [
+    "machine learning",
+    "deep learning",
+    "neural network",
+    "pytorch",
+    "tensorflow",
+    "transformer",
+    "bert",
+    "gpt",
+    "rag",
+    "embedding",
+    "training",
+    "model"
+  ],
+  "sub_skills": [
+    "ml-fundamentals",
+    "ml-advanced",
+    "deep-learning-core",
+    "pytorch-mastery",
+    "nlp-classical",
+    "transformers-llm",
+    "rag-retrieval",
+    "data-pipeline",
+    "cnn-vision",
+    "sequence-models",
+    "fine-tuning-peft",
+    "generative-models",
+    "reinforcement-learning",
+    "mlops-experiment",
+    "model-interpretability",
+    "ml-knowledge-index",
+    "ml-teaching-assistant"
+  ],
+  "task_skills": [
+    {
+      "name": "/debug-training",
+      "description": "4-phase debugging for training issues"
+    },
+    {
+      "name": "/explain-concept",
+      "description": "Concept explanations with diagrams"
+    },
+    {
+      "name": "/find-dataset",
+      "description": "Data sourcing guidance"
+    }
+  ],
+  "languages": ["en", "he"],
+  "integrations": {
+    "gsd-orchestration": "auto",
+    "agent-architect": "optional"
+  },
+  "features": [
+    "17 specialized sub-skills",
+    "78 reference documents",
+    "Automatic topic routing",
+    "Hebrew + English support",
+    "ASCII diagrams",
+    "Production code patterns",
+    "Common mistake warnings",
+    "Task skills for debugging/explaining/sourcing"
+  ],
+  "use_cases": [
+    "Learning ML/DL concepts",
+    "Building ML models",
+    "Debugging training issues",
+    "Understanding architectures",
+    "Finding datasets",
+    "MLOps and deployment"
+  ]
+}

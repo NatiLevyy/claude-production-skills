@@ -1,0 +1,88 @@
+{
+  "name": "svg-logo-designer",
+  "version": "1.0.0",
+  "description": "Create professional SVG logos from descriptions and design specifications. Generates multiple logo variations with different layouts, styles, and concepts.",
+  "author": "Tash",
+  "tags": [
+    "design",
+    "logo",
+    "svg",
+    "branding",
+    "graphics",
+    "visual-identity"
+  ],
+  "triggers": [
+    "/svg-logo-designer",
+    "create a logo",
+    "design a logo",
+    "brand identity",
+    "logo design",
+    "icon design"
+  ],
+  "allowed_tools": [
+    "Write",
+    "AskUserQuestion"
+  ],
+  "phases": [
+    {
+      "name": "Requirements Gathering",
+      "description": "Collect brand and design requirements"
+    },
+    {
+      "name": "Concept Development",
+      "description": "Create multiple design concepts"
+    },
+    {
+      "name": "Layout Variations",
+      "description": "Generate different layouts"
+    },
+    {
+      "name": "SVG Generation",
+      "description": "Create clean, scalable SVGs"
+    },
+    {
+      "name": "Presentation",
+      "description": "Present concepts with rationale"
+    },
+    {
+      "name": "File Generation",
+      "description": "Organize and save files"
+    },
+    {
+      "name": "Usage Guidelines",
+      "description": "Document proper usage"
+    }
+  ],
+  "files": [
+    "SKILL.md",
+    "references/logo-best-practices.md"
+  ],
+  "logo_types": [
+    "Wordmark",
+    "Lettermark",
+    "Pictorial Mark",
+    "Abstract Mark",
+    "Mascot",
+    "Combination Mark",
+    "Emblem"
+  ],
+  "output_formats": [
+    "SVG (primary)",
+    "PNG (via export)"
+  ],
+  "features": [
+    "7-phase design workflow",
+    "Multiple logo types",
+    "Layout variations",
+    "Color variations",
+    "Usage guidelines",
+    "Export instructions"
+  ],
+  "use_cases": [
+    "Startup branding",
+    "Logo redesign",
+    "Icon design",
+    "Brand identity",
+    "Visual marks"
+  ]
+}

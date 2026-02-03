@@ -1,0 +1,11 @@
+# Research Agent System - Dependencies
+
+# Claude SDK
+anthropic>=0.18.0
+
+# Optional: For enhanced web search
+# requests>=2.31.0
+# beautifulsoup4>=4.12.0
+
+# Optional: For academic search
+# scholarly>=1.7.0

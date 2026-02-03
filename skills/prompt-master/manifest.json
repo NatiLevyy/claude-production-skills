@@ -1,0 +1,98 @@
+{
+  "name": "prompt-master",
+  "version": "1.0.0",
+  "description": "Expert prompt engineer that creates perfect, optimized prompts for any task. Conducts structured interview, scans skills for integration, applies Claude-specific optimizations.",
+  "author": "Tash",
+  "tags": [
+    "prompt-engineering",
+    "claude",
+    "optimization",
+    "interview",
+    "techniques",
+    "hebrew"
+  ],
+  "triggers": [
+    "/prompt-master",
+    "create a prompt",
+    "build me a prompt",
+    "I need a prompt for",
+    "optimize this prompt",
+    "prompt master"
+  ],
+  "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "AskUserQuestion"
+  ],
+  "argument_hint": "[task description or existing prompt to optimize]",
+  "phases": [
+    {
+      "name": "Skill Scan",
+      "description": "Scan available skills for integration"
+    },
+    {
+      "name": "Discovery",
+      "description": "Structured interview via AskUserQuestion"
+    },
+    {
+      "name": "Analysis",
+      "description": "Task classification and technique selection"
+    },
+    {
+      "name": "Construction",
+      "description": "Build the optimized prompt"
+    },
+    {
+      "name": "Refine",
+      "description": "Quality evaluation and iteration"
+    }
+  ],
+  "files": [
+    "SKILL.md",
+    "references/technique-catalog.md",
+    "references/frameworks.md",
+    "references/claude-optimization.md",
+    "references/prompt-quality-checklist.md"
+  ],
+  "languages": ["en", "he"],
+  "integrations": {
+    "gsd-orchestration": "optional",
+    "agent-architect": "optional"
+  },
+  "techniques": [
+    "Role/Persona",
+    "Chain of Thought",
+    "Few-Shot Examples",
+    "XML Tags",
+    "Output Format Specification",
+    "Self-Verification",
+    "Prompt Chaining",
+    "Prefill Response",
+    "NEVER/ALWAYS Rules",
+    "Extended Thinking"
+  ],
+  "frameworks": [
+    "XML-First",
+    "CO-STAR",
+    "RISEN",
+    "Mega-Prompt"
+  ],
+  "features": [
+    "5-phase process",
+    "Skill integration scanning",
+    "12+ techniques",
+    "4 framework templates",
+    "10-point quality rubric",
+    "Bilingual interface",
+    "Claude-specific optimization"
+  ],
+  "use_cases": [
+    "Creating new prompts",
+    "Optimizing existing prompts",
+    "Building prompt chains",
+    "Designing skill prompts",
+    "Production prompt engineering"
+  ]
+}

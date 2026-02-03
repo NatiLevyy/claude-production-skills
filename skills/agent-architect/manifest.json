@@ -1,0 +1,80 @@
+{
+  "name": "agent-architect",
+  "version": "1.0.0",
+  "description": "Builds autonomous AI agent systems using Claude Agent SDK. Conducts 5-phase architectural interview before code generation.",
+  "author": "Tash",
+  "tags": [
+    "ai-agents",
+    "architecture",
+    "claude-sdk",
+    "orchestration",
+    "mcp-tools",
+    "production",
+    "interview"
+  ],
+  "triggers": [
+    "/agent-architect",
+    "build agent",
+    "agent system",
+    "ai architecture",
+    "orchestration"
+  ],
+  "allowed_tools": [
+    "Read",
+    "Bash(claude *)",
+    "Bash(pip install *)",
+    "Bash(uv *)"
+  ],
+  "argument_hint": "[project description]",
+  "phases": [
+    {
+      "name": "Strategy",
+      "description": "Problem definition, pattern selection"
+    },
+    {
+      "name": "Team Definition",
+      "description": "Agents, tools, memory, outputs"
+    },
+    {
+      "name": "Orchestration",
+      "description": "Architecture structure and control"
+    },
+    {
+      "name": "Production Readiness",
+      "description": "Safety, security, monitoring"
+    },
+    {
+      "name": "Code Generation",
+      "description": "Build from approved architecture"
+    }
+  ],
+  "files": [
+    "SKILL.md",
+    "LESSON.MD",
+    "references/code-templates.md",
+    "references/knowledge-base.md",
+    "references/glossary.md",
+    "references/build-standards.md",
+    "references/ralph-bridge-template.md",
+    "references/skill-packaging-template.md"
+  ],
+  "integrations": {
+    "gsd-orchestration": "auto",
+    "ml-dl-skills": "optional"
+  },
+  "features": [
+    "5-phase architectural interview",
+    "Code templates for all patterns",
+    "Production guardrails",
+    "Ralph dashboard integration",
+    "Skill packaging export",
+    "GSD workflow integration"
+  ],
+  "use_cases": [
+    "Building multi-agent systems",
+    "Creating AI assistants",
+    "Automating complex workflows",
+    "Research and analysis pipelines",
+    "Content generation systems"
+  ]
+}
