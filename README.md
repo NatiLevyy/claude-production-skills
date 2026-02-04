@@ -1,6 +1,6 @@
-# Claude Production Skills
+# Claude Useful Skills
 
-> A curated collection of production-ready skills for Claude Code CLI
+> A collection of useful skills for Claude Code CLI
 
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)]()
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-green)]()
@@ -9,7 +9,7 @@
 
 ## Overview
 
-This repository contains 5 battle-tested, production-ready skills for Claude Code that work together as an integrated development ecosystem. Each skill is designed to maximize developer productivity while maintaining high code quality.
+This repository contains 5 skills for Claude Code that I built for my own use and decided to share. They work together as an integrated development ecosystem and help with project management, AI agent design, ML/DL work, prompt engineering, and logo design.
 
 ## Skills Included
 
@@ -26,7 +26,7 @@ This repository contains 5 battle-tested, production-ready skills for Claude Cod
 ### One-Line Installation (Recommended)
 
 ```bash
-npx claude-production-skills
+npx claude-useful-skills
 ```
 
 That's it! All 5 skills will be installed to your `~/.claude/skills/` directory.
@@ -35,10 +35,10 @@ That's it! All 5 skills will be installed to your `~/.claude/skills/` directory.
 
 ```powershell
 # Clone the repository
-git clone https://github.com/NatiLevyy/claude-production-skills.git
+git clone https://github.com/NatiLevyy/claude-useful-skills.git
 
 # Run the installer
-cd claude-production-skills
+cd claude-useful-skills
 .\scripts\install.ps1
 ```
 
@@ -100,7 +100,7 @@ See [docs/INTEGRATION-MAP.md](docs/INTEGRATION-MAP.md) for detailed integration 
 ### agent-architect (v1.0.0)
 - 5-phase architectural interview process
 - Code templates for all agent patterns
-- Production-ready guardrails and monitoring
+- Guardrails and monitoring included
 - Ralph Command Center integration
 
 ### ml-dl-skills (v1.0.0)
@@ -161,7 +161,7 @@ MIT - see [LICENSE](LICENSE)
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/YOUR_USERNAME/claude-production-skills/issues)
+- **Issues**: [GitHub Issues](https://github.com/NatiLevyy/claude-useful-skills/issues)
 - **Hebrew Documentation**: [README-HE.md](README-HE.md)
 
 ---

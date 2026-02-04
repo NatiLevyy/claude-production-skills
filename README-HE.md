@@ -1,6 +1,6 @@
-# Claude Production Skills - סקילים לפרודקשן
+# Claude Useful Skills - סקילים שימושיים
 
-> אוסף סקילים ברמת פרודקשן עבור Claude Code CLI
+> אוסף סקילים שימושיים עבור Claude Code CLI
 
 [![Version](https://img.shields.io/badge/version-1.0.0-blue)]()
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-green)]()
@@ -8,7 +8,7 @@
 
 ## סקירה כללית
 
-רפוזיטורי זה מכיל 5 סקילים מוכחים ומוכנים לפרודקשן עבור Claude Code, שעובדים יחד כמערכת פיתוח אינטגרטיבית.
+רפוזיטורי זה מכיל 5 סקילים שבניתי לעצמי ב Claude Code והחלטתי לשתף. הם עובדים יחד ועוזרים בניהול פרויקטים, תכנון מערכות AI, עבודה עם ML/DL, הנדסת פרומפטים ועיצוב לוגואים.
 
 ## הסקילים
 
@@ -26,10 +26,10 @@
 
 ```powershell
 # שכפל את הרפוזיטורי
-git clone https://github.com/YOUR_USERNAME/claude-production-skills.git
+git clone https://github.com/NatiLevyy/claude-useful-skills.git
 
 # הרץ את סקריפט ההתקנה
-cd claude-production-skills
+cd claude-useful-skills
 .\scripts\install.ps1
 ```
 
@@ -82,7 +82,7 @@ xcopy /E /I "skills\*" "%USERPROFILE%\.claude\skills\"
 ### agent-architect (v1.0.0)
 - תהליך ראיון ארכיטקטורה ב-5 שלבים
 - תבניות קוד לכל דפוסי הסוכנים
-- Guardrails ומוניטורינג מוכנים לפרודקשן
+- Guardrails ומוניטורינג
 - אינטגרציה עם Ralph Command Center
 
 ### ml-dl-skills (v1.0.0)

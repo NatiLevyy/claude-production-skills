@@ -1,12 +1,12 @@
 {
-  "name": "claude-production-skills",
-  "version": "1.0.0",
-  "description": "A curated collection of 5 production-ready skills for Claude Code CLI",
+  "name": "claude-useful-skills",
+  "version": "1.0.1",
+  "description": "A collection of useful skills for Claude Code CLI",
   "author": "NatiLevyy",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/NatiLevyy/claude-production-skills.git"
+    "url": "https://github.com/NatiLevyy/claude-useful-skills.git"
   },
   "keywords": [
     "claude",
@@ -17,7 +17,7 @@
     "machine-learning"
   ],
   "bin": {
-    "claude-production-skills": "./bin/install.js"
+    "claude-useful-skills": "./bin/install.js"
   },
   "files": [
     "bin/",

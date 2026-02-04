@@ -12,10 +12,10 @@
 
 ```powershell
 # Clone repository
-git clone https://github.com/YOUR_USERNAME/claude-production-skills.git
+git clone https://github.com/YOUR_USERNAME/claude-useful-skills.git
 
 # Navigate to directory
-cd claude-production-skills
+cd claude-useful-skills
 
 # Run installer
 .\scripts\install.ps1
@@ -25,10 +25,10 @@ cd claude-production-skills
 
 ```bash
 # Clone repository
-git clone https://github.com/YOUR_USERNAME/claude-production-skills.git
+git clone https://github.com/YOUR_USERNAME/claude-useful-skills.git
 
 # Navigate to directory
-cd claude-production-skills
+cd claude-useful-skills
 
 # Run installer
 chmod +x scripts/install.sh
@@ -150,7 +150,7 @@ To update to the latest version:
 
 ```powershell
 # Pull latest changes
-cd claude-production-skills
+cd claude-useful-skills
 git pull
 
 # Re-run installer
@@ -231,5 +231,5 @@ python3 scripts/validate-all.py
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/YOUR_USERNAME/claude-production-skills/issues)
+- **Issues**: [GitHub Issues](https://github.com/YOUR_USERNAME/claude-useful-skills/issues)
 - **Documentation**: See [docs/](.) directory

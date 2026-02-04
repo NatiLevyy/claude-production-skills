@@ -1,8 +1,8 @@
-# Claude Production Skills Installer
+# Claude Useful Skills Installer
 # Windows PowerShell Script
 
 Write-Host "================================" -ForegroundColor Cyan
-Write-Host " Claude Production Skills" -ForegroundColor Cyan
+Write-Host " Claude Useful Skills" -ForegroundColor Cyan
 Write-Host " Installation Script" -ForegroundColor Cyan
 Write-Host "================================" -ForegroundColor Cyan
 Write-Host ""

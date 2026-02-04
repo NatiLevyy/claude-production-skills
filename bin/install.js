@@ -48,7 +48,7 @@ function copyRecursive(src, dest) {
 
 function main() {
   log('\n========================================', colors.cyan);
-  log('  Claude Production Skills Installer', colors.cyan + colors.bright);
+  log('  Claude Useful Skills Installer', colors.cyan + colors.bright);
   log('========================================\n', colors.cyan);
 
   // Determine skills directory
@@ -118,7 +118,7 @@ function main() {
   log('\nTo verify, open Claude Code and run:', colors.yellow);
   log('  /gsd status\n', colors.bright);
 
-  log('Documentation: https://github.com/NatiLevyy/claude-production-skills\n', colors.cyan);
+  log('Documentation: https://github.com/NatiLevyy/claude-useful-skills\n', colors.cyan);
 }
 
 main();
