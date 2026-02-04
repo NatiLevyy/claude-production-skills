@@ -1,7 +1,7 @@
 {
   "name": "gsd-orchestration",
-  "version": "2.0.0",
-  "description": "Spec-driven development orchestration with context engineering. Prevents context rot through fresh subagent contexts and atomic task execution.",
+  "version": "3.0.0",
+  "description": "Spec-driven development orchestration with context engineering and parallel execution. Prevents context rot through fresh subagent contexts, Fan-Out/Fan-In parallel patterns, and atomic task execution.",
   "author": "Tash",
   "tags": [
     "development",
@@ -18,11 +18,17 @@
     "gsd init",
     "gsd plan",
     "gsd execute",
+    "gsd execute-all",
+    "gsd execute-parallel",
+    "gsd execute-overnight",
     "gsd status",
+    "gsd status --live",
     "gsd verify",
     "new project",
     "plan project",
-    "execute phase"
+    "execute phase",
+    "run overnight",
+    "parallel execution"
   ],
   "commands": [
     {
@@ -78,6 +84,26 @@
           "name": "quick",
           "description": "Execute ad-hoc task without full planning",
           "args": "[description]"
+        },
+        {
+          "name": "execute-all",
+          "description": "Execute all planned phases sequentially",
+          "args": "[--from N] [--to M] [--background]"
+        },
+        {
+          "name": "execute-parallel",
+          "description": "Execute phase with parallel tasks where possible (Fan-Out/Fan-In)",
+          "args": "[phase-number] [--max-agents N] [--resume]"
+        },
+        {
+          "name": "execute-overnight",
+          "description": "Full autopilot mode for unattended execution",
+          "args": "[--from N] [--parallel]"
+        },
+        {
+          "name": "check-conflicts",
+          "description": "Analyze PLANs for file conflicts before parallel execution",
+          "args": "[phase-number] [--fix]"
         }
       ]
     }
@@ -96,6 +122,7 @@
     "references/XML-TEMPLATES.md",
     "references/COMMANDS-REFERENCE.md",
     "references/ARCHITECT-INTEGRATION.md",
+    "references/PARALLEL-EXECUTION.md",
     "scripts/validate_plan.py",
     "scripts/check_state.py"
   ],
@@ -104,8 +131,12 @@
   },
   "features": [
     "Context engineering - fresh context per task",
+    "Fan-Out/Fan-In parallel execution pattern",
+    "Automatic dependency detection for parallel tasks",
+    "Overnight autopilot execution mode",
+    "Live status monitoring for background agents",
     "agent-architect integration for professional architecture design",
-    "XML-based task templates",
+    "XML-based task templates with dependency attributes",
     "Atomic task execution (2-3 per phase)",
     "Automated + manual verification",
     "Git commit conventions",
@@ -113,7 +144,9 @@
     "Plan validation scripts",
     "State consistency checks",
     "Adaptive planning depth",
-    "Session pause/resume"
+    "Session pause/resume",
+    "Retry with exponential backoff",
+    "Max 10 concurrent agents with batching"
   ],
   "use_cases": [
     "Projects taking > 2 hours",

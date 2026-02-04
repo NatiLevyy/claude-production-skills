@@ -26,6 +26,125 @@ XML provides:
 </task>
 ```
 
+## Task Template with Parallel Execution Support
+
+For parallel execution, add `id`, `depends`, `inputs`, and `outputs` attributes:
+
+```xml
+<task type="auto" id="task-1">
+  <name>[Brief descriptive name]</name>
+  <files>[Comma-separated file paths]</files>
+  <outputs>[What this task produces - components, functions, files]</outputs>
+  <action>
+    [Precise instructions...]
+  </action>
+  <verify>[Command to verify success]</verify>
+  <expected>[Expected output/behavior]</expected>
+</task>
+
+<task type="auto" id="task-2" depends="task-1">
+  <name>[Task that depends on task-1]</name>
+  <files>[Files]</files>
+  <inputs>[What this task needs from task-1]</inputs>
+  <action>
+    Use [outputs from task-1].
+    [Precise instructions...]
+  </action>
+  <verify>[Command]</verify>
+  <expected>[Expected]</expected>
+</task>
+
+<task type="auto" id="task-3">
+  <!-- No depends = independent, can run parallel with task-2 -->
+  <name>[Independent task]</name>
+  <files>[Files]</files>
+  <action>[Instructions...]</action>
+  <verify>[Command]</verify>
+  <expected>[Expected]</expected>
+</task>
+```
+
+### Parallel Execution Attributes
+
+| Attribute | Required | Description |
+|-----------|----------|-------------|
+| `id` | For parallel | Unique task identifier (task-1, task-2, etc.) |
+| `depends` | No | Comma-separated list of task IDs this depends on |
+| `inputs` | No | What this task needs from dependencies |
+| `outputs` | No | What this task produces for others |
+
+### Dependency Graph Example
+
+```xml
+<!-- PLAN-1.md -->
+<task type="auto" id="task-1">
+  <name>Create base components</name>
+  <files>src/components/Button.tsx, src/components/Card.tsx</files>
+  <outputs>Button, Card components with Tailwind styling</outputs>
+  <action>
+    Create reusable Button and Card components.
+    Use Tailwind CSS classes.
+    Export from src/components/index.ts
+  </action>
+  <verify>npm run type-check</verify>
+  <expected>No type errors, components exported</expected>
+</task>
+
+<!-- PLAN-2.md -->
+<task type="auto" id="task-2" depends="task-1">
+  <name>Create Hero section</name>
+  <files>src/sections/Hero.tsx</files>
+  <inputs>Button component from task-1</inputs>
+  <action>
+    Import Button from src/components.
+    Create Hero section with headline, subheadline, and CTA button.
+  </action>
+  <verify>npm run dev, check /</verify>
+  <expected>Hero renders with working CTA button</expected>
+</task>
+
+<!-- PLAN-3.md -->
+<task type="auto" id="task-3">
+  <!-- No depends - runs parallel with task-2 -->
+  <name>Create Footer section</name>
+  <files>src/sections/Footer.tsx</files>
+  <action>
+    Create Footer with links and copyright.
+    No dependencies on other tasks.
+  </action>
+  <verify>npm run type-check</verify>
+  <expected>Footer component renders</expected>
+</task>
+
+<!-- PLAN-4.md -->
+<task type="auto" id="task-4" depends="task-2,task-3">
+  <name>Integration and layout</name>
+  <files>src/app/page.tsx</files>
+  <inputs>Hero from task-2, Footer from task-3</inputs>
+  <action>
+    Import Hero and Footer.
+    Assemble full page layout.
+    Add responsive container.
+  </action>
+  <verify>npm run build</verify>
+  <expected>Build succeeds, page renders all sections</expected>
+</task>
+```
+
+This creates the dependency graph:
+```
+task-1 (Base components)
+   │
+   ├──→ task-2 (Hero)  ──┐
+   │                     │
+   └──→ task-3 (Footer) ─┴──→ task-4 (Integration)
+
+Execution groups:
+  Group 1: [task-1]        Sequential (foundation)
+  Group 2: [task-2, task-3] Parallel! (independent)
+  Group 3: [task-4]        Sequential (aggregation)
+```
+
 ---
 
 ## Task Types

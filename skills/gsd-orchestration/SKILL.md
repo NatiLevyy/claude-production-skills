@@ -30,6 +30,16 @@ Each task runs in fresh context. Plans are atomic. Verification is built-in.
 | `gsd status` | Current position and next action |
 | `gsd complete [N]` | Archive phase, update state |
 
+### Parallel Execution Commands (NEW)
+
+| Command | Purpose |
+|---------|---------|
+| `gsd execute-all` | Execute all phases sequentially (background optional) |
+| `gsd execute-parallel [N]` | Execute phase N with parallel tasks where possible |
+| `gsd execute-overnight` | Full autopilot mode for unattended execution |
+| `gsd check-conflicts [N]` | Analyze PLANs for file conflicts before parallel execution |
+| `gsd status --live` | Live monitoring of running background agents |
+
 ## Core Workflow
 ```
 gsd init → gsd discuss 1 → gsd plan 1 → gsd execute 1 → gsd verify 1 → gsd complete 1
@@ -97,55 +107,15 @@ This skill is configured for:
 
 ### `gsd discuss [N]`
 
-**Context to load**:
-- PROJECT.md (full)
-- ROADMAP.md (phase N section only)
-- STATE.md (decisions only)
+**Context to load**: PROJECT.md, ROADMAP.md (phase N), STATE.md (decisions)
 
 **CRITICAL RULE**: NO CODE. NO FILE CREATION. Only conversation.
 
 **Process**:
 1. Summarize phase goal
-
-2. **Architectural Interview Offer** (for every phase):
-   - Offer professional architectural interview using agent-architect:
-     ```
-     Use AskUserQuestion:
-
-     "For this phase, I can run a professional architectural interview
-     using agent-architect. This covers:
-
-     - Strategy & pattern selection (ReAct / Planner / Combined)
-     - Agent/component definition with dual templates (Identity + Task Dispatch)
-     - Tool architecture (built-in, custom MCP, external MCP, RAG)
-     - Output destination (local files, Notion, Slack, API endpoints)
-     - Orchestration pattern with optional guiding Skill
-     - Interaction mode (one-shot / conversational / plan-first)
-     - Production readiness (guardrails, security, tool confirmation UI)
-
-     Works for ANY complex phase — not just AI agents.
-
-     What would you like to do?"
-
-     Options:
-     [1] Run agent-architect interview (Recommended — ensures thorough planning)
-     [2] Continue with standard GSD discuss
-     ```
-   - If user chooses [1]:
-     - Invoke `/agent-architect` skill
-     - Save architecture → `.gsd/phases/phase-N/ARCHITECTURE.md`
-     - Reference in CONTEXT.md: "See ARCHITECTURE.md for architectural design"
-   - Continue with step 3
-
-3. Identify gray areas based on phase type:
-   - **Visual features** → Layout, density, interactions
-   - **APIs** → Response format, error handling
-   - **Data** → Schema, validation, edge cases
-   - **CLI** → Arguments, output format, error messages
-   - **AI Agents** → Already handled by agent-architect (if invoked)
-
+2. **Offer agent-architect** for complex phases (see ARCHITECT-INTEGRATION.md)
+3. Identify gray areas (visual, API, data, CLI decisions)
 4. Ask clarifying questions until clear
-
 5. Generate `.gsd/phases/phase-N/CONTEXT.md`
 
 **Output format**:
@@ -365,6 +335,46 @@ Suggested action: Fix and re-verify
 
 ---
 
+## Parallel Execution Commands
+
+GSD supports parallel execution using the **Fan-Out / Fan-In** pattern with automatic dependency detection.
+
+**Critical Claude Code Constraints** (enforced by the platform):
+- **No MCP tools in background agents** - Use built-in tools only (Read, Write, Edit, Bash, Glob, Grep)
+- **No nested subagents** - Orchestrator spawns all agents, agents cannot delegate
+- **Max ~10 concurrent agents** - Batch execution for larger phases
+
+For complete documentation, see [references/PARALLEL-EXECUTION.md](references/PARALLEL-EXECUTION.md).
+For detailed command reference, see [references/COMMANDS-REFERENCE.md](references/COMMANDS-REFERENCE.md).
+
+### Quick Command Summary
+
+| Command | Syntax | Purpose |
+|---------|--------|---------|
+| `execute-all` | `gsd execute-all [--from N] [--to M] [--background]` | Run all phases sequentially |
+| `execute-parallel` | `gsd execute-parallel [N] [--max-agents N]` | Fan-Out/Fan-In parallel execution |
+| `execute-overnight` | `gsd execute-overnight [--from N] [--parallel]` | Full autopilot for unattended execution |
+| `check-conflicts` | `gsd check-conflicts [N] [--fix]` | Detect file conflicts before parallel |
+| `status --live` | `gsd status --live [--interval N]` | Real-time monitoring of background agents |
+
+### Overnight Execution Workflow
+
+```bash
+# Day: Plan all phases
+gsd discuss 1 && gsd plan 1
+gsd discuss 2 && gsd plan 2
+# ... repeat for all phases
+
+# Before sleep: Check conflicts and start
+gsd check-conflicts 2 --fix
+gsd execute-overnight --from 2 --parallel
+
+# Next morning: Check results
+gsd status
+```
+
+---
+
 ## Additional Commands
 
 ### `gsd add-phase`
@@ -430,108 +440,19 @@ For complete command reference, see [references/COMMANDS-REFERENCE.md](reference
 
 ---
 
-## Architectural Integration (agent-architect)
+## Integrations
 
-GSD integrates with **agent-architect** for professional architectural design of ANY complex phase.
+### agent-architect Integration
 
-### When to Use
+During `gsd discuss [N]`, GSD offers professional architectural design via **agent-architect** for complex phases. Creates `ARCHITECTURE.md` with 5-phase design process covering strategy, components, tools, orchestration, and production readiness.
 
-**For every `gsd discuss [N]`**, GSD offers the agent-architect interview.
+See: [references/ARCHITECT-INTEGRATION.md](references/ARCHITECT-INTEGRATION.md)
 
-agent-architect provides structured 5-phase architectural design:
-- Phase 1: Strategy & Pattern Selection
-- Phase 2: Team/Components & Tools
-- Phase 3: Orchestration & Structure
-- Phase 4: Production Readiness (Security, Guardrails, Monitoring)
-- Phase 5: Implementation Plan Approval
+### Domain Skill Integration
 
-**Works for ANY complex system** - API design, data pipelines, AI agents, microservices, frontends, etc.
+GSD auto-detects domain-specific needs (ML/DL, etc.) from PROJECT.md and offers specialized expertise during discuss/plan/execute phases.
 
-### How It Works
-
-1. **Offer**: During `gsd discuss [N]`, AskUserQuestion offers agent-architect
-2. **User Choice**: Accept (recommended) or skip to standard discuss
-3. **Architecture**: If accepted, agent-architect runs 5-phase interview
-4. **Integration**: Architecture saved to `ARCHITECTURE.md`
-5. **Planning**: GSD loads `ARCHITECTURE.md` during planning
-6. **Implementation**: Fresh context per task with architecture guidance
-
-### File Structure with Architecture
-
-```
-.gsd/phases/phase-N/
-├── CONTEXT.md         # Standard GSD decisions
-├── ARCHITECTURE.md    # Professional architecture from agent-architect ← NEW
-├── PLAN-1.md          # Implements component 1 (references ARCHITECTURE.md)
-├── PLAN-2.md          # Implements component 2
-├── PLAN-3.md          # Implements component 3
-└── SUMMARY.md         # What was built
-```
-
-### Benefits
-
-- ✅ **Architectural rigor**: Professional 5-phase design process for any system
-- ✅ **Consistent quality**: Fresh context per task prevents degradation
-- ✅ **Seamless integration**: Architecture flows naturally into planning
-- ✅ **Universal**: Works for AI agents, APIs, pipelines, frontends - anything complex
-- ✅ **User control**: Semi-automatic with approval points
-
-### Learn More
-
-For complete integration guide with examples and detailed workflows:
-**[references/ARCHITECT-INTEGRATION.md](references/ARCHITECT-INTEGRATION.md)**
-
----
-
-## Domain Skill Integration
-
-GSD integrates with domain-specific skill systems for specialized expertise during all phases.
-
-### How It Works
-
-1. **`gsd init`**: Tech stack captured in PROJECT.md → domain detected from keywords
-2. **`gsd discuss`**: Domain detected → offer domain skill consultation alongside agent-architect
-3. **`gsd plan`**: Domain profile informs task decomposition → sub-skill references in PLAN actions
-4. **`gsd execute`**: PLAN action fields include domain skill pattern references → best practices enforced via rules
-5. **`gsd verify`**: Domain-specific verification checklist appended to standard checks
-
-### Supported Domains
-
-| Domain | Skill System | Detection Keywords | Profile |
-|--------|-------------|-------------------|---------|
-| ML/DL | `ml-dl-skills` | PyTorch, TensorFlow, sklearn, neural network, model training, CNN, BERT, RAG, embeddings, deep learning, NLP, computer vision | [DOMAIN-INTEGRATION.md](references/DOMAIN-INTEGRATION.md) |
-
-### Domain Detection in `gsd discuss [N]`
-
-After the agent-architect offer (step 2), add domain detection (step 3):
-
-1. Scan PROJECT.md tech stack for domain keywords
-2. If domain detected, offer domain skill consultation:
-   ```
-   Use AskUserQuestion:
-   "ML/DL domain detected in your project. I can load
-   specialized ML/DL expertise for this phase — covering
-   data strategy, model selection, evaluation planning,
-   and ML best practices.
-
-   What would you like to do?"
-
-   Options:
-   [1] Load ML/DL expert consultation (Recommended)
-   [2] Continue with standard discuss
-   ```
-3. If accepted: Load domain profile from DOMAIN-INTEGRATION.md
-4. Ask domain-specific clarification questions
-5. Include domain decisions in CONTEXT.md under `## Domain Decisions` section
-
-### Domain-Aware Planning
-
-When CONTEXT.md contains domain decisions, `gsd plan` should:
-- Reference specific sub-skill patterns in PLAN `<action>` fields
-- Use `<domain-skill>` tag to declare which skill the executor should consult
-- Include domain-specific verification in `<verify>` fields
-
-For complete domain integration guide: [references/DOMAIN-INTEGRATION.md](references/DOMAIN-INTEGRATION.md)
+See: [references/DOMAIN-INTEGRATION.md](references/DOMAIN-INTEGRATION.md)
 
 ---
 

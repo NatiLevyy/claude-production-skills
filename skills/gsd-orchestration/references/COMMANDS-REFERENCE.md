@@ -740,6 +740,363 @@ Debug complete!
 
 ---
 
+---
+
+## Parallel Execution Commands
+
+### `gsd execute-all`
+
+Execute all planned phases sequentially.
+
+**Syntax**: `gsd execute-all [--from N] [--to M] [--background]`
+
+**Arguments**:
+- `--from N`: Start from phase N (default: 1)
+- `--to M`: Stop at phase M (default: last phase)
+- `--background`: Run in background, return immediately
+
+**Example**:
+```bash
+$ gsd execute-all --from 2 --background
+
+🚀 Background execution started
+   Phases: 2 → 6
+   Output: .gsd/execution-20260204.log
+
+   Monitor with: gsd status --live
+```
+
+**Edge cases**:
+- Phase has no PLAN → Error, run `gsd plan N` first
+- Previous phase incomplete → Error, complete or skip
+- Already running → Error, use `gsd status --live` to check
+
+---
+
+### `gsd execute-parallel [N]`
+
+Execute phase N with parallel task execution where possible.
+
+**Syntax**: `gsd execute-parallel [phase-number] [--max-agents N] [--resume]`
+
+**Arguments**:
+- `[phase-number]`: Required. Which phase to execute
+- `--max-agents N`: Maximum concurrent agents (default: 5, max: 10)
+- `--resume`: Resume from last failed task
+
+**Process**:
+1. Load all PLAN-X.md files for phase
+2. Build dependency graph from `<depends>` attributes
+3. Topological sort into execution groups
+4. For each group:
+   - If single task → Execute directly
+   - If multiple independent tasks → Fan-Out to background agents
+   - Wait for all agents (Fan-In)
+5. Continue with dependent groups
+6. Verify phase
+
+**Example**:
+```bash
+$ gsd execute-parallel 2 --max-agents 3
+
+Executing Phase 2: Content Sections
+
+Dependency analysis:
+  task-1 (Setup)
+     ├─→ task-2 (Hero)
+     ├─→ task-3 (Benefits)
+     └─→ task-4 (Footer)
+           ↓
+      task-5 (Integration)
+
+Execution plan:
+  Group 1: [task-1]           Sequential
+  Group 2: [task-2,3,4]       Parallel (3 agents)
+  Group 3: [task-5]           Sequential
+
+Starting execution...
+
+Group 1 (sequential):
+  ✓ task-1 complete (2m 15s)
+
+Group 2 (parallel - 3 agents):
+  ├─→ Agent 1: task-2 (Hero)
+  ├─→ Agent 2: task-3 (Benefits)
+  └─→ Agent 3: task-4 (Footer)
+
+  Waiting for agents...
+  ✓ Agent 2: task-3 complete (2m 30s)
+  ✓ Agent 3: task-4 complete (2m 45s)
+  ✓ Agent 1: task-2 complete (3m 10s)
+
+Group 3 (sequential):
+  ✓ task-5 complete (1m 45s)
+
+Phase 2 complete!
+  Time: 9m 45s
+  Sequential estimate: ~13m
+  Saved: ~25%
+```
+
+**Edge cases**:
+- Tasks have no `id` attribute → Run sequentially (safe default)
+- Circular dependency detected → Error, show cycle
+- Agent timeout → Retry once, then fail phase
+- Max agents exceeded → Batch execution
+
+---
+
+### `gsd execute-overnight`
+
+Full autopilot mode for unattended execution.
+
+**Syntax**: `gsd execute-overnight [--from N] [--parallel]`
+
+**Arguments**:
+- `--from N`: Start from phase N (default: current phase)
+- `--parallel`: Enable parallel execution where possible
+
+**Prerequisites**:
+- All phases must have PLAN files
+- No pending `gsd discuss` decisions
+- Git working directory clean (or auto-stash)
+
+**Example**:
+```bash
+$ gsd execute-overnight --from 2 --parallel
+
+Pre-flight checks:
+  ✓ Phase 2: 4 tasks planned
+  ✓ Phase 3: 3 tasks planned
+  ✓ Phase 4: 3 tasks planned
+  ✓ Phase 5: 3 tasks planned
+  ✓ Phase 6: 2 tasks planned
+  ✓ Git working directory clean
+  ✓ All permissions pre-approved
+
+🌙 Overnight Execution Started
+════════════════════════════════════════
+
+Project: Instagram Landing Page
+Phases: 2 → 6 (5 phases, 15 tasks)
+Mode: Parallel enabled
+Started: 2026-02-04 23:00
+
+Output: .gsd/overnight-20260204-2300.log
+
+Monitor:
+  • gsd status --live
+  • tail -f .gsd/overnight-20260204-2300.log
+
+Good night! 🌟
+```
+
+**Log format** (`.gsd/overnight-*.log`):
+```
+[2026-02-04 23:00:00] Starting overnight execution
+[2026-02-04 23:00:01] Phase 2: Content Sections - STARTING
+[2026-02-04 23:00:02]   Task 1/4: Setup - RUNNING
+[2026-02-04 23:02:15]   Task 1/4: Setup - COMPLETE (2m 13s)
+[2026-02-04 23:02:16]   Tasks 2-4: Parallel execution (3 agents)
+[2026-02-04 23:02:16]     Agent 1: Hero - RUNNING
+[2026-02-04 23:02:16]     Agent 2: Benefits - RUNNING
+[2026-02-04 23:02:16]     Agent 3: Footer - RUNNING
+...
+[2026-02-05 02:45:00] All phases complete!
+[2026-02-05 02:45:00] Total time: 3h 45m
+```
+
+**Edge cases**:
+- Missing PLAN for any phase → Error before starting
+- Phase fails → Stop, log error, save state for resume
+- Network disconnect → Save state, can resume later
+
+---
+
+### `gsd status --live`
+
+Live monitoring of running background agents.
+
+**Syntax**: `gsd status --live [--interval N]`
+
+**Arguments**:
+- `--interval N`: Refresh interval in seconds (default: 5)
+
+**Example**:
+```bash
+$ gsd status --live
+
+╔══════════════════════════════════════════════════════════╗
+║  GSD Live Status                                         ║
+║  Project: Instagram Landing Page                         ║
+╠══════════════════════════════════════════════════════════╣
+║                                                          ║
+║  Overall Progress: [████████░░░░░░░░] 53%               ║
+║  Phases: 3/6 complete | Current: Phase 4                 ║
+║                                                          ║
+╠══════════════════════════════════════════════════════════╣
+║  Phase 4: Social Proof                                   ║
+║  ┌──────────────────────────────────────────────────────┐║
+║  │ Task 1: Testimonials component  ✓ Complete  (2m 15s)│║
+║  │ Task 2: Stats section           ⟳ Running   (1m 30s)│║
+║  │ Task 3: Customer logos          ○ Pending           │║
+║  └──────────────────────────────────────────────────────┘║
+║                                                          ║
+╠══════════════════════════════════════════════════════════╣
+║  Statistics                                              ║
+║  ├─ Active agents: 1                                     ║
+║  ├─ Tasks completed: 8/15                                ║
+║  ├─ Elapsed time: 1h 45m                                 ║
+║  ├─ Estimated remaining: ~1h 30m                         ║
+║  └─ Errors: 0                                            ║
+╚══════════════════════════════════════════════════════════╝
+
+Last update: 23:45:30 | Refresh: 5s | Press Ctrl+C to exit
+```
+
+**Edge cases**:
+- No background execution → Show regular status
+- Execution complete → Show summary, offer next steps
+
+---
+
+### `gsd check-conflicts [N]`
+
+Analyze PLANs for file conflicts before parallel execution.
+
+**Syntax**: `gsd check-conflicts [phase-number] [--fix]`
+
+**Arguments**:
+- `[phase-number]`: Required. Which phase to analyze
+- `--fix`: Automatically add `depends` attributes to resolve conflicts
+
+**Process**:
+1. Load all PLAN-X.md files for phase
+2. Parse `<files>` element from each task
+3. Build file → task mapping
+4. Detect overlapping files between tasks without `depends` relationship
+5. Report conflicts with recommendations
+6. If `--fix`: Auto-add `depends` to create safe execution order
+
+**Example - Clean analysis**:
+```bash
+$ gsd check-conflicts 2
+
+Analyzing Phase 2 PLANs for file conflicts...
+
+╔════════════════════════════════════════════════════════╗
+║  File Conflict Analysis - Phase 2                      ║
+╠════════════════════════════════════════════════════════╣
+║                                                        ║
+║  Task    │ Files                     │ Depends        ║
+║  ────────┼───────────────────────────┼────────────────║
+║  task-1  │ src/components/Button.tsx │ (none)         ║
+║          │ src/components/Card.tsx   │                ║
+║  ────────┼───────────────────────────┼────────────────║
+║  task-2  │ src/sections/Hero.tsx     │ task-1         ║
+║  ────────┼───────────────────────────┼────────────────║
+║  task-3  │ src/sections/Footer.tsx   │ (none)         ║
+║  ────────┼───────────────────────────┼────────────────║
+║  task-4  │ src/app/page.tsx          │ task-2, task-3 ║
+║                                                        ║
+╠════════════════════════════════════════════════════════╣
+║  Analysis Results:                                     ║
+║  ├─ Total tasks: 4                                     ║
+║  ├─ Unique files: 5                                    ║
+║  ├─ File overlaps: 0                                   ║
+║  └─ Conflicts: 0                                       ║
+║                                                        ║
+║  ✓ No file conflicts detected                          ║
+║  ✓ Safe for parallel execution                         ║
+║                                                        ║
+║  Parallelizable groups:                                ║
+║    Group 1: [task-1]                                   ║
+║    Group 2: [task-2, task-3]  ← Can run in parallel   ║
+║    Group 3: [task-4]                                   ║
+╚════════════════════════════════════════════════════════╝
+```
+
+**Example - With conflicts**:
+```bash
+$ gsd check-conflicts 2
+
+╔════════════════════════════════════════════════════════╗
+║  File Conflict Analysis - Phase 2                      ║
+╠════════════════════════════════════════════════════════╣
+║                                                        ║
+║  ⚠️  CONFLICT DETECTED                                 ║
+║                                                        ║
+║  File: src/components/index.ts                         ║
+║  ├─ task-1: Creates Button, Card exports              ║
+║  └─ task-3: Adds Footer export                        ║
+║                                                        ║
+║  Problem: Both tasks modify the same file but have    ║
+║  no dependency relationship. Running in parallel       ║
+║  will cause merge conflicts.                          ║
+║                                                        ║
+╠════════════════════════════════════════════════════════╣
+║  Recommendations:                                      ║
+║                                                        ║
+║  Option 1: Add dependency (recommended)               ║
+║    Edit PLAN-3.md: <task depends="task-1">            ║
+║                                                        ║
+║  Option 2: Split shared file to separate task         ║
+║    Create task-5 for index.ts, depends on all        ║
+║                                                        ║
+║  Option 3: Auto-fix                                   ║
+║    Run: gsd check-conflicts 2 --fix                   ║
+║                                                        ║
+╚════════════════════════════════════════════════════════╝
+```
+
+**Auto-fix mode**:
+```bash
+$ gsd check-conflicts 2 --fix
+
+Analyzing Phase 2 PLANs for file conflicts...
+
+⚠️  Conflict found:
+    File: src/components/index.ts
+    Tasks: task-1, task-3
+
+Resolving conflict...
+  Strategy: Add dependency (task-3 depends on task-1)
+  Reason: task-1 creates initial exports, task-3 adds more
+
+Updating PLAN-3.md...
+  Before: <task type="auto" id="task-3">
+  After:  <task type="auto" id="task-3" depends="task-1">
+
+✓ PLAN-3.md updated
+
+Re-analyzing...
+
+╔════════════════════════════════════════════════════════╗
+║  ✓ All conflicts resolved                              ║
+║  ✓ Phase 2 is now safe for parallel execution          ║
+║                                                        ║
+║  New execution order:                                  ║
+║    Group 1: [task-1]                                   ║
+║    Group 2: [task-2, task-3]  ← Still parallel!       ║
+║    Group 3: [task-4]                                   ║
+╚════════════════════════════════════════════════════════╝
+```
+
+**Auto-run behavior**:
+This check runs automatically before:
+- `gsd execute-parallel [N]`
+- `gsd execute-overnight --parallel`
+
+If conflicts detected, execution stops with recommendations.
+
+**Edge cases**:
+- Phase has no PLANs → Error, run `gsd plan N` first
+- Tasks missing `id` attribute → Warning, suggest adding IDs
+- Circular dependency after fix → Error, manual resolution needed
+- All tasks share one file → Suggest sequential execution
+
+---
+
 ## Flags Reference
 
 | Flag | Applies To | Effect |
@@ -748,6 +1105,13 @@ Debug complete!
 | `--skip-verify` | `gsd execute` | Skip post-task self-verification (not recommended) |
 | `--parallel` | `gsd execute` | Run independent tasks concurrently |
 | `--force` | `gsd complete` | Complete phase even if verification failed |
+| `--from N` | `gsd execute-all`, `gsd execute-overnight` | Start from phase N |
+| `--to M` | `gsd execute-all` | Stop at phase M |
+| `--background` | `gsd execute-all` | Run in background |
+| `--max-agents N` | `gsd execute-parallel` | Max concurrent agents (default: 5) |
+| `--resume` | `gsd execute-parallel` | Resume from failed task |
+| `--interval N` | `gsd status --live` | Refresh interval in seconds |
+| `--fix` | `gsd check-conflicts` | Auto-add dependencies to resolve conflicts |
 
 ---
 
